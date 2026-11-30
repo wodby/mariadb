@@ -28,7 +28,7 @@ env:
   # ubuntu/base-images.mk.
   MARIADB123_UBUNTU: '12.3.4'
   MARIADB118_UBUNTU: '11.8.10'
-  MARIADB114_UBUNTU: '11.4.13'
+  MARIADB114_UBUNTU: '11.4.14'
 
 jobs:
   mariadb123-build:

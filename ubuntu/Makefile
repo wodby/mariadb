@@ -2,7 +2,7 @@
 
 # The official image is published some time after a MariaDB release, so this
 # version is tracked separately from the Alpine images built from source.
-MARIADB_VER ?= 11.8.9
+MARIADB_VER ?= 11.8.10
 MARIADB_VER_MINOR = $(shell echo "${MARIADB_VER}" | grep -oE '^[0-9]+\.[0-9]+')
 MARIADB_VER_MAJOR = $(shell echo "${MARIADB_VER}" | grep -oE '^[0-9]+')
 

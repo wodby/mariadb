@@ -19,6 +19,11 @@ COPY patches /tmp/patches
 
 RUN set -xe; \
     \
+    # Alpine busybox 1.37.0-r21 adds an unused klogd account with uid 100 and
+    # gid 101, the IDs mysql has always used and existing data volumes are
+    # owned by. Remove it so mysql keeps its IDs.
+    if getent passwd klogd >/dev/null; then deluser klogd; fi; \
+    if getent group klogd >/dev/null; then delgroup klogd; fi; \
     addgroup -g 101 -S mysql; \
     adduser -u 100 -D -S -s /bin/bash -G mysql mysql; \
     echo "PS1='\w\$ '" >> /home/mysql/.bashrc; \

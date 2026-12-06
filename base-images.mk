@@ -3,7 +3,7 @@
 BASE_IMAGE_REPOSITORY := wodby/alpine
 BASE_IMAGE_VERSION_SUFFIX :=
 
-BASE_IMAGE_DIGEST_3.22 := sha256:0afc0ab72e814067324211e277dd5d564f18e534f9bd5058ceb29fe4b5a64dbb
+BASE_IMAGE_DIGEST_3.22 := sha256:8f1ee5ab6cb3cdf912bd4f5f9f43080a5747ec1fffc8601cf2ac28fd240f750d
 BASE_IMAGE_DIGEST_3.22-r21 := sha256:24aa0aada6f8ce48203dce5bbde3f34c00551be763f20e611a35d264af28ebaa
 
 # Fail before building when a version or variant has no reviewed pin.

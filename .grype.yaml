@@ -11,29 +11,3 @@ ignore:
       name: mysql
       type: binary
       location: /usr/bin/mariadb
-  # Alpine published busybox 1.37.0-r22 and later for x86_64 only: its 3.22 ARM
-  # builders have not published since 15 December 2026, so arm64 images still
-  # install 1.37.0-r21. These rules match only that build, which busybox-binsh and
-  # ssl_client share, and stop applying once a fixed build is installed.
-  - vulnerability: CVE-2026-38754
-    package:
-      upstream-name: busybox
-      version: 1.37.0-r21
-      type: apk
-    reason: >-
-      Temporarily accepted while Alpine has no fixed busybox package for aarch64.
-      Out-of-bounds read in the ash shell's field splitting after an expansion error,
-      fixed in Alpine's busybox 1.37.0-r22. It needs a crafted shell script; the
-      image's scripts run in bash and the image runs no untrusted scripts. The package
-      remains vulnerable; remove this exception after upgrading to a fixed build.
-  - vulnerability: CVE-2026-38753
-    package:
-      upstream-name: busybox
-      version: 1.37.0-r21
-      type: apk
-    reason: >-
-      Temporarily accepted while Alpine has no fixed busybox package for aarch64.
-      Use-after-free in awk when evaluating a function argument changes a variable,
-      fixed in Alpine's busybox 1.37.0-r23. It needs a crafted awk program, and the
-      image runs none. The package remains vulnerable; remove this exception after
-      upgrading to a fixed build.
